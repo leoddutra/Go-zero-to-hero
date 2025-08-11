@@ -1,7 +1,3 @@
-# **Estudo de Go – Conceitos Fundamentais**
-
-DIA 1.
-
 ## **1. Concorrência e Assincronismo**
 
 ### **Node.js**
@@ -484,3 +480,146 @@ type Carro struct {
 Aqui, `Carro` só guarda informações.
 
 Para ter comportamento, precisaríamos criar funções associadas.
+
+### Pontos importantes:
+
+- **`type Pessoa struct { ... }`** → Cria um novo tipo chamado `Pessoa` com campos (`nome`, `idade`).
+- **Métodos** → São funções associadas a um tipo (`func (p Pessoa) ...`).
+- **Receiver por valor** → `(p Pessoa)` cria uma cópia da struct.
+- **Receiver por ponteiro** → `(p *Pessoa)` permite alterar o valor original da struct.
+- **Instanciação** → Pode ser feita de várias formas:
+    - `Pessoa{nome: "Leo", idade: 25}`
+    - `var p Pessoa` e depois preencher.
+    - `new(Pessoa)` retorna ponteiro.
+
+### 🧠 **1. Sistemas de Tipos (Types)**
+
+Um **sistema de tipos** é um conjunto de regras que define **que tipos de valores** (como número, texto, booleano, etc.) podem ser usados em variáveis, funções, expressões, etc.
+
+**Go é uma linguagem fortemente tipada**, ou seja, **você precisa respeitar os tipos**.
+
+Exemplos:
+
+```go
+var idade int = 25        // inteiro
+var nome string = "Leo"   // texto
+var ativo bool = true     // booleano
+
+```
+
+Também tem **inferência de tipo**:
+
+```go
+altura := 1.75 // Go entende que é float64
+
+```
+
+---
+
+### 🧩 **2. Interfaces**
+
+Interfaces **definem comportamentos esperados** de um tipo.
+
+Se um tipo implementa todos os métodos da interface, ele "satisfaz" aquela interface automaticamente (sem precisar declarar isso).
+
+**Exemplo:**
+
+```go
+type Animal interface {
+    Falar() string
+}
+
+type Cachorro struct{}
+
+func (c Cachorro) Falar() string {
+    return "Au au!"
+}
+
+func emitirSom(a Animal) {
+    fmt.Println(a.Falar())
+}
+
+func main() {
+    var dog Cachorro
+    emitirSom(dog) // Saída: Au au!
+}
+
+```
+
+💡 Go usa interfaces para garantir **flexibilidade** e **abstração**.
+
+---
+
+### ⚠️ **3. Exceções**
+
+- **Go NÃO possui exceções (try/catch)** como JavaScript ou Python.
+- Em vez disso, Go trabalha com **tratamento explícito de erros** usando o valor `error`.
+
+**Exemplo:**
+
+```go
+import "errors"
+
+func dividir(a, b int) (int, error) {
+    if b == 0 {
+        return 0, errors.New("divisão por zero")
+    }
+    return a / b, nil
+}
+
+func main() {
+    resultado, err := dividir(10, 0)
+    if err != nil {
+        fmt.Println("Erro:", err)
+        return
+    }
+    fmt.Println("Resultado:", resultado)
+}
+
+```
+
+---
+
+### 🔒 **4. Constantes (const)**
+
+`const` define valores **fixos**, que não podem ser alterados depois de definidos.
+
+**Exemplo:**
+
+```go
+const PI = 3.14159
+const mensagem = "Bem-vindo"
+
+```
+
+---
+
+### ⚡ **5. Operador Curto de Atribuição (`:=`)**
+
+Usado **dentro de blocos de código (como em funções)** para **declarar e atribuir valor a uma variável ao mesmo tempo**, com inferência de tipo.
+
+**Exemplo:**
+
+```go
+func main() {
+    idade := 30        // tipo inferido: int
+    nome := "Leonardo" // tipo inferido: string
+    fmt.Println(idade, nome)
+}
+
+```
+
+🚫 Fora de blocos (`func`), você **não pode** usar `:=`, deve usar `var` ou `const`.
+
+---
+
+## 📌 Resumo Visual
+
+| Conceito | O que é |
+| --- | --- |
+| **Sistema de tipos** | Regras que definem os tipos permitidos no código (int, string, bool…) |
+| **Interface** | Define comportamentos esperados para um tipo |
+| **Exceções** | Go não usa try/catch, usa `error` como retorno |
+| **Constante** (`const`) | Valor fixo que não muda |
+| **Operador curto** (`:=`) | Declara e atribui tipo automaticamente dentro de funções |
+
